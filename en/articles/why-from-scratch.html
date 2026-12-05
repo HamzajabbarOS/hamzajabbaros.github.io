@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why I am building an operating system from scratch — HamzaOS</title>
+<meta name="description" content="Why Hamza Jabbar Hussein Al-Bajlan wrote the HamzaOS kernel from scratch instead of building on Linux, and where the project is today.">
+<meta name="author" content="Hamza Jabbar Hussein Al-Bajlan">
+<meta name="keywords" content="HamzaOS, operating system, Arabic operating system, Iraqi operating system, kernel from scratch, osdev, Hamza Jabbar Hussein Al-Bajlan">
+<link rel="canonical" href="https://hamzajabbaros.github.io/en/articles/why-from-scratch">
+<link rel="alternate" hreflang="en" href="https://hamzajabbaros.github.io/en/articles/why-from-scratch">
+<link rel="alternate" hreflang="ar" href="https://hamzajabbaros.github.io/articles/why-from-scratch">
+<link rel="alternate" hreflang="x-default" href="https://hamzajabbaros.github.io/">
+<meta property="og:title" content="Why I am building an operating system from scratch — HamzaOS">
+<meta property="og:description" content="Why Hamza Jabbar Hussein Al-Bajlan wrote the HamzaOS kernel from scratch instead of building on Linux, and where the project is today.">
+<meta property="og:image" content="https://raw.githubusercontent.com/HamzaOS-Official/HamzaOS/main/screenshots/desktop.png">
+<meta property="og:url" content="https://hamzajabbaros.github.io/en/articles/why-from-scratch">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://raw.githubusercontent.com/HamzaOS-Official/HamzaOS/main/profile/HamzaOS-profile-picture.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Why I am building an operating system from scratch — HamzaOS", "inLanguage": "en", "datePublished": "2026-12-05", "author": {"@type": "Person", "name": "Hamza Jabbar Hussein Al-Bajlan", "alternateName": "حمزه جبار حسين الباجلان", "nationality": "Iraq", "sameAs": ["https://github.com/HamzaOS-Official", "https://github.com/HamzajabbarOS", "https://www.linkedin.com/in/hamza-al-bajelan-9a95b1447"]}, "url": "https://hamzajabbaros.github.io/en/articles/why-from-scratch", "image": "https://raw.githubusercontent.com/HamzaOS-Official/HamzaOS/main/screenshots/desktop.png", "about": {"@type": "SoftwareApplication", "name": "HamzaOS", "url": "https://hamzajabbaros.github.io/"}}
+</script>
+<style>
+:root{--bg:#0c0b09;--card:#17140f;--fg:#efe8da;--dim:#b3a891;--gold:#e0b44a;--line:#3a3122}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.8}
+main{max-width:880px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:20px}
+nav .brand{font-weight:700;color:var(--gold);text-decoration:none;font-size:1.1rem}
+nav a{color:var(--dim);text-decoration:none}nav a:hover{color:var(--gold)}
+h1{font-size:2.3rem;margin:0;color:var(--gold);letter-spacing:.5px;line-height:1.3}
+h2{font-size:1.35rem;color:var(--gold);margin:2rem 0 .5rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.lead{font-size:1.15rem;margin:.5rem 0 1.5rem}
+.btn{display:inline-block;background:var(--gold);color:#1a1406;font-weight:700;padding:12px 26px;border-radius:10px;text-decoration:none;margin:6px 0 6px 10px}
+.btn.alt{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:1rem 0}
+ul,ol{padding-inline-start:1.3rem}li{margin:.3rem 0}
+code{background:var(--card);padding:2px 6px;border-radius:6px;direction:ltr;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+.card a{font-weight:700}
+footer{margin-top:3rem;color:var(--dim);font-size:.9rem;border-top:1px solid var(--line);padding-top:1rem}
+a{color:var(--gold)}
+</style>
+</head>
+<body>
+<main>
+<nav><a class="brand" href="/en/">HamzaOS</a><a href="/en/articles/why-from-scratch">Why from scratch?</a><a href="https://github.com/HamzaOS-Official/HamzaOS/releases/latest">Download</a><a href="https://github.com/HamzaOS-Official/HamzaOS">GitHub</a><a href="/articles/why-from-scratch" hreflang="ar" lang="ar">العربية</a></nav>
+<article>
+<h1>Why I am building an operating system from scratch</h1>
+<p><strong>By Hamza Jabbar Hussein Al-Bajlan</strong> · <time datetime="2026-12-05">December 5, 2026</time></p>
+<p>Most new operating systems we hear about are built on the Linux kernel, with a new look and a new name.
+HamzaOS started from the first page instead: the kernel, the boot loader, memory management, the disk, keyboard and mouse drivers,
+the desktop and the file manager are all written by hand in C and Assembly.</p>
+<h2>Why take the hard road?</h2>
+<p><strong>First: real understanding.</strong> When you write the kernel yourself, you learn how a computer really works: how the CPU starts,
+how memory is divided, and how a key press travels to the screen. Using a ready-made system does not teach that.</p>
+<p><strong>Second: independence.</strong> A system written from scratch does not inherit anyone else's limits or decisions. I can design it my way
+and make Arabic a first-class language, not an add-on: right-to-left text, and an Arabic search that knows «أحمد» and «احمد» are the same word.</p>
+<p><strong>Third: security from the ground up.</strong> HamzaOS checks every system file at boot, and every official release carries a digital
+signature named HamzaJabbarH101OS. If something is changed without permission, the system detects it and repairs it.</p>
+<p><strong>Fourth: proof that it can be done from here.</strong> I wanted to show that a project of this size can start in Iraq.</p>
+<h2>Where is it today?</h2>
+<p>HamzaOS boots on a real computer, runs on all CPU cores, reads NVMe, SATA and USB storage,
+and has a web browser, a file manager, a system monitor and automatic updates.</p>
+<p>To be honest, the road is still long. The Wi-Fi driver is not finished, sound does not work on every machine,
+and it may not boot on every computer the first time. Every release fixes new problems.</p>
+<h2>Try it</h2>
+<p>The official release is free to download for personal use: <a href="https://github.com/HamzaOS-Official/HamzaOS/releases/latest">releases page on GitHub</a>.</p>
+</article>
+<footer>© 2026 Hamza Jabbar Hussein Al-Bajlan (حمزه جبار حسين الباجلان). All rights reserved.
+· <a href="https://github.com/HamzaOS-Official/HamzaOS">GitHub</a> · <a href="https://www.linkedin.com/in/hamza-al-bajelan-9a95b1447">LinkedIn</a></footer>
+</main>
+</body>
+</html>
