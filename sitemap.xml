@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://hamzajabbaros.github.io/about</loc><lastmod>2026-12-05</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://hamzajabbaros.github.io/about"/><xhtml:link rel="alternate" hreflang="en" href="https://hamzajabbaros.github.io/en/about"/></url>
+  <url><loc>https://hamzajabbaros.github.io/en/about</loc><lastmod>2026-12-05</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://hamzajabbaros.github.io/en/about"/><xhtml:link rel="alternate" hreflang="ar" href="https://hamzajabbaros.github.io/about"/></url>
   <url><loc>https://hamzajabbaros.github.io/</loc><lastmod>2026-12-05</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://hamzajabbaros.github.io/"/><xhtml:link rel="alternate" hreflang="en" href="https://hamzajabbaros.github.io/en/"/></url>
   <url><loc>https://hamzajabbaros.github.io/en/</loc><lastmod>2026-12-05</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://hamzajabbaros.github.io/en/"/><xhtml:link rel="alternate" hreflang="ar" href="https://hamzajabbaros.github.io/"/></url>
   <url><loc>https://hamzajabbaros.github.io/articles/why-from-scratch</loc><lastmod>2026-12-05</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://hamzajabbaros.github.io/articles/why-from-scratch"/><xhtml:link rel="alternate" hreflang="en" href="https://hamzajabbaros.github.io/en/articles/why-from-scratch"/></url>
