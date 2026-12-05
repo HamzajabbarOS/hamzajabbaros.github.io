@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HamzaOS: كيف يعمل، وكيف تثبّته، وما مواصفاته — HamzaOS</title>
+<meta name="description" content="شرح نظام التشغيل HamzaOS: طريقة عمله، وتثبيته من ذاكرة USB ومن الطرفية، وتحديثه التلقائي، واختصارات لوحة المفاتيح، ومواصفاته.">
+<meta name="author" content="حمزه جبار حسين الباجلان">
+<meta name="keywords" content="HamzaOS, نظام تشغيل, نظام تشغيل عربي, نظام تشغيل عراقي, نواة من الصفر, حمزه جبار حسين الباجلان">
+<link rel="canonical" href="https://hamzajabbaros.github.io/articles/about-hamzaos">
+<link rel="alternate" hreflang="ar" href="https://hamzajabbaros.github.io/articles/about-hamzaos">
+<link rel="alternate" hreflang="en" href="https://hamzajabbaros.github.io/en/articles/about-hamzaos">
+<link rel="alternate" hreflang="x-default" href="https://hamzajabbaros.github.io/">
+<meta property="og:title" content="HamzaOS: كيف يعمل، وكيف تثبّته، وما مواصفاته — HamzaOS">
+<meta property="og:description" content="شرح نظام التشغيل HamzaOS: طريقة عمله، وتثبيته من ذاكرة USB ومن الطرفية، وتحديثه التلقائي، واختصارات لوحة المفاتيح، ومواصفاته.">
+<meta property="og:image" content="https://raw.githubusercontent.com/HamzaOS-Official/HamzaOS/main/screenshots/desktop.png">
+<meta property="og:url" content="https://hamzajabbaros.github.io/articles/about-hamzaos">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_IQ">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://raw.githubusercontent.com/HamzaOS-Official/HamzaOS/main/profile/HamzaOS-profile-picture.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "HamzaOS: كيف يعمل، وكيف تثبّته، وما مواصفاته", "inLanguage": "ar", "datePublished": "2026-12-05", "author": {"@type": "Person", "name": "Hamza Jabbar Hussein Al-Bajlan", "alternateName": "حمزه جبار حسين الباجلان", "nationality": "Iraq", "sameAs": ["https://github.com/HamzaOS-Official", "https://github.com/HamzajabbarOS", "https://www.linkedin.com/in/hamza-al-bajelan-9a95b1447"]}, "url": "https://hamzajabbaros.github.io/articles/about-hamzaos", "image": "https://raw.githubusercontent.com/HamzaOS-Official/HamzaOS/main/screenshots/desktop.png", "about": {"@type": "SoftwareApplication", "name": "HamzaOS", "url": "https://hamzajabbaros.github.io/"}}
+</script>
+<style>
+:root{--bg:#0c0b09;--card:#17140f;--fg:#efe8da;--dim:#b3a891;--gold:#e0b44a;--line:#3a3122}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.8}
+main{max-width:880px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:20px}
+nav .brand{font-weight:700;color:var(--gold);text-decoration:none;font-size:1.1rem}
+nav a{color:var(--dim);text-decoration:none}nav a:hover{color:var(--gold)}
+h1{font-size:2.3rem;margin:0;color:var(--gold);letter-spacing:.5px;line-height:1.3}
+h2{font-size:1.35rem;color:var(--gold);margin:2rem 0 .5rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.lead{font-size:1.15rem;margin:.5rem 0 1.5rem}
+.btn{display:inline-block;background:var(--gold);color:#1a1406;font-weight:700;padding:12px 26px;border-radius:10px;text-decoration:none;margin:6px 0 6px 10px}
+.btn.alt{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:1rem 0}
+ul,ol{padding-inline-start:1.3rem}li{margin:.3rem 0}
+code{background:var(--card);padding:2px 6px;border-radius:6px;direction:ltr;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+.card a{font-weight:700}
+footer{margin-top:3rem;color:var(--dim);font-size:.9rem;border-top:1px solid var(--line);padding-top:1rem}
+a{color:var(--gold)}
+table{border-collapse:collapse;width:100%;margin:.8rem 0}th,td{border:1px solid var(--line);padding:6px 10px;text-align:start;vertical-align:top}th{background:var(--card);color:var(--gold)}h3{color:var(--fg);margin:1.4rem 0 .3rem}</style>
+</head>
+<body>
+<main>
+<nav><a class="brand" href="/">HamzaOS</a><a href="/articles/why-from-scratch">لماذا من الصفر؟</a><a href="https://github.com/HamzaOS-Official/HamzaOS/releases/latest">التحميل</a><a href="https://github.com/HamzaOS-Official/HamzaOS">GitHub</a><a href="/en/articles/about-hamzaos" hreflang="en" lang="en">English</a></nav>
+<article>
+<h1>HamzaOS: كيف يعمل، وكيف تثبّته، وما مواصفاته</h1>
+<p><strong>بقلم: حمزه جبار حسين الباجلان</strong> · <time datetime="2026-12-05">5 ديسمبر 2026</time></p>
+<p>بدأتُ العمل على HamzaOS سنة 2023، وما زلت أطوّره حتى اليوم. هو نظام تشغيل كامل بنواة خاصة كتبتها من الصفر، وليس نسخة معدّلة من لينكس أو ويندوز. في هذه المقالة أشرح كيف يعمل، وكيف يُثبَّت خطوة بخطوة، وكيف يحدّث نفسه، وما اختصارات لوحة المفاتيح فيه، وما الذي يحتاجه الحاسوب لتشغيله.</p>
+<h2>أولًا: كيف يعمل النظام؟</h2>
+<p>عند تشغيل الحاسوب تمر المراحل الآتية:</p>
+<ol><li><strong>الإقلاع:</strong> يقرأ نظام UEFI في الحاسوب برنامج الإقلاع الخاص بـ HamzaOS من ذاكرة USB أو من القرص الداخلي.</li><li><strong>تحميل النواة:</strong> يحمّل برنامج الإقلاع النواة إلى الذاكرة ويسلّمها التحكم بالمعالج.</li><li><strong>فحص الختم:</strong> تتحقق النواة من التوقيع الرقمي للنظام (باسم HamzaJabbarH101OS)، فتعرف إن كانت النسخة رسمية أم عُدّلت.</li><li><strong>تشغيل العتاد:</strong> تُشغّل النواة جميع أنوية المعالج، وتنظّم الذاكرة وتحميها، ثم تُشغّل تعريفات الأقراص و USB ولوحة المفاتيح والفأرة والشبكة والصوت.</li><li><strong>حارس حمزة:</strong> يفحص ملفات النظام، ويكشف أي تلاعب ويصلحه.</li><li><strong>سطح المكتب:</strong> تظهر الواجهة بالعربية أو الإنجليزية، ويستطيع المستخدم فتح البرامج.</li></ol>
+<p>كل برنامج يعمل في مساحة ذاكرة معزولة، فإذا تعطّل أُوقف وحده، واستمر النظام في العمل، وكُتب تقرير مفصّل عن الخطأ.</p>
+<h2>ثانيًا: طريقة التثبيت</h2>
+<h3>الخطوة 1: تجهيز ذاكرة USB (على حاسوب يعمل بويندوز)</h3>
+<ol><li>حمّل ملف النظام من صفحة الإصدارات على GitHub، وفُكّ ضغطه، فتحصل على ملف ينتهي بـ <code>.img</code>.</li><li>افتح برنامج <strong>Rufus</strong>، واختر ذاكرة USB بسعة 4 غيغابايت أو أكثر. <strong>تنبيه:</strong> سيُمسح كل ما عليها.</li><li>اضغط <strong>SELECT</strong> واختر ملف <code>.img</code>، ثم <strong>START</strong>، واختر <strong>DD Image</strong> إن سُئلت.</li></ol>
+<h3>الخطوة 2: التشغيل من ذاكرة USB</h3>
+<ol><li>صِل الذاكرة بالحاسوب الذي تريد تجربة النظام عليه، وأعد تشغيله.</li><li>افتح قائمة الإقلاع (غالبًا بزر F9 أو F12 أو Esc حسب نوع الحاسوب)، واختر ذاكرة USB بوضع UEFI.</li><li>يعمل النظام الآن من الذاكرة دون أن يمسّ القرص الداخلي. افتح <strong>الطرفية</strong> واكتب <code>uname</code> لترى رقم الإصدار.</li></ol>
+<h3>الخطوة 3: التثبيت على القرص الداخلي من الطرفية (أول مرة)</h3>
+<p><strong>تنبيه مهم:</strong> التثبيت يمسح القرص المختار بالكامل، ومعه ويندوز وكل الملفات. انسخ ملفاتك المهمة قبل البدء.</p>
+<p>بعد الإقلاع من ذاكرة USB، افتح الطرفية واكتب الأوامر الآتية بالترتيب:</p>
+<div style="overflow-x:auto"><table><thead><tr><th>ما تكتبه</th><th>ما يحدث</th></tr></thead><tbody><tr><td><code>install-os</code></td><td>يعرض الأقراص التي يمكن التثبيت عليها، مرقّمة: 1، 2، ...</td></tr><tr><td><code>install-os 1</code></td><td>يعرض معلومات القرص رقم 1 وما سيُمسح منه، ولا يغيّر شيئًا بعد.</td></tr><tr><td><code>install-os 1 ERASE</code></td><td>يبدأ التثبيت: يمسح القرص، وينسخ النظام إليه، ثم يتحقق من ختمه. لا تُطفئ الحاسوب حتى ينتهي.</td></tr></tbody></table></div>
+<p>كلمة <code>ERASE</code> شرطٌ مقصود، كي لا يُمسح أي قرص بالخطأ. يوجد أيضًا برنامج <strong>Install</strong> على سطح المكتب يقوم بالعمل نفسه بالنوافذ.</p>
+<p>بعد انتهاء التثبيت انزع ذاكرة USB وأعد تشغيل الحاسوب، فيقلع HamzaOS من القرص الداخلي.</p>
+<h3>الخطوة 4: كيف يحدّث النظام نفسه</h3>
+<p>حين يصدر إصدار جديد:</p>
+<ol><li>اكتب الإصدار الجديد على ذاكرة USB ببرنامج Rufus كما في الخطوة 1.</li><li>صِل الذاكرة والنظام يعمل من القرص الداخلي.</li><li>تظهر نافذة <strong>«تحديث HamzaOS»</strong> تعرض الإصدار الموجود على الذاكرة والإصدار الحالي، فاضغط <strong>«حدّث الآن»</strong>.</li></ol>
+<p>يتحقق النظام من ختم الإصدار الجديد قبل أي شيء، ويرفض أي نسخة غير مختومة. ثم يقرأ الأجزاء المتغيّرة فقط فيكون التحديث سريعًا، وتبقى ملفات المستخدم كما هي، ثم يعيد تشغيل نفسه.</p>
+<p>ويمكن التحديث من الطرفية أيضًا: <code>update</code> يعرض ما سيحدث، و <code>update yes</code> ينفّذه.</p>
+<h2>ثالثًا: اختصارات لوحة المفاتيح</h2>
+<p><strong>مفتاح ويندوز (Win):</strong></p>
+<div style="overflow-x:auto"><table><thead><tr><th>الاختصار</th><th>ما يفعله</th></tr></thead><tbody><tr><td><code>Win</code> وحده</td><td>يفتح قائمة البرامج ويغلقها</td></tr><tr><td><code>Win + E</code></td><td>يفتح مدير الملفات</td></tr><tr><td><code>Win + T</code></td><td>يفتح الطرفية</td></tr><tr><td><code>Win + I</code></td><td>يفتح الإعدادات</td></tr><tr><td><code>Win + M</code></td><td>يفتح مراقب النظام</td></tr><tr><td><code>Win + L</code></td><td>يقفل الشاشة</td></tr><tr><td><code>Win + D</code></td><td>يُظهر سطح المكتب بتصغير كل النوافذ، والضغطة الثانية تعيدها</td></tr><tr><td><code>Win + ←</code></td><td>يلصق النافذة بالنصف الأيسر من الشاشة</td></tr><tr><td><code>Win + →</code></td><td>يلصق النافذة بالنصف الأيمن من الشاشة</td></tr><tr><td><code>Win + ↑</code></td><td>يكبّر النافذة لتملأ الشاشة</td></tr><tr><td><code>Win + ↓</code></td><td>يعيد النافذة المكبّرة إلى حجمها، أو يصغّرها</td></tr></tbody></table></div>
+<p><strong>اختصارات عامة:</strong></p>
+<div style="overflow-x:auto"><table><thead><tr><th>الاختصار</th><th>ما يفعله</th></tr></thead><tbody><tr><td><code>Print Screen</code></td><td>يصوّر الشاشة ويحفظ الصورة في مجلد الصور</td></tr><tr><td><code>Alt + Shift</code></td><td>يبدّل لغة الكتابة بين العربية والإنجليزية</td></tr><tr><td><code>Ctrl + +</code> و <code>Ctrl + -</code></td><td>يكبّر النص ويصغّره</td></tr><tr><td><code>Ctrl + 0</code></td><td>يعيد حجم النص الأصلي</td></tr></tbody></table></div>
+<p><strong>في مدير الملفات:</strong></p>
+<div style="overflow-x:auto"><table><thead><tr><th>الاختصار</th><th>ما يفعله</th></tr></thead><tbody><tr><td><code>Ctrl + T</code></td><td>يفتح تبويبًا جديدًا</td></tr><tr><td><code>Ctrl + W</code></td><td>يغلق التبويب الحالي</td></tr><tr><td><code>Tab</code></td><td>ينتقل إلى التبويب التالي</td></tr></tbody></table></div>
+<p><strong>في عارض الصور:</strong> الأسهم للصورة السابقة والتالية، و <code>+</code> و <code>-</code> للتكبير والتصغير، و <code>F</code> لملاءمة النافذة، و <code>1</code> للحجم الحقيقي.</p>
+<p>ويمكن أيضًا سحب النافذة إلى حافة الشاشة لتلتصق بها.</p>
+<h2>رابعًا: أوامر مفيدة في الطرفية</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>الأمر</th><th>ما يفعله</th></tr></thead><tbody><tr><td><code>help</code></td><td>يعرض قائمة الأوامر</td></tr><tr><td><code>uname</code></td><td>يعرض اسم النظام ورقم الإصدار</td></tr><tr><td><code>verify</code></td><td>يعرض حالة الختم: رسمي، أو تجريبي، أو غير رسمي</td></tr><tr><td><code>guard scan</code></td><td>يفحص ملفات النظام بحثًا عن أي تلاعب</td></tr><tr><td><code>guard repair</code></td><td>يصلح الملفات التي تغيّرت</td></tr><tr><td><code>screenshot</code></td><td>يصوّر الشاشة</td></tr><tr><td><code>zip</code> و <code>unzip</code></td><td>يضغط الملفات ويفك ضغطها</td></tr><tr><td><code>backup</code></td><td>يصنع نسخة احتياطية من ملفاتك الآن</td></tr><tr><td><code>disks</code></td><td>يعرض الأقراص الموصولة</td></tr><tr><td><code>usb</code></td><td>يعرض أجهزة USB الموصولة</td></tr></tbody></table></div>
+<h2>خامسًا: المواصفات</h2>
+<p><strong>ما يحتاجه الحاسوب:</strong></p>
+<ul><li>معالج 64 بت من نوع x86-64 (إنتل أو AMD).</li><li>إقلاع بنظام UEFI.</li><li>ذاكرة عشوائية: جُرّب النظام بذاكرة 2 غيغابايت فأكثر.</li><li>ذاكرة USB بسعة 4 غيغابايت أو أكثر للتثبيت.</li></ul>
+<p><strong>ما يحويه النظام:</strong></p>
+<ul><li><strong>النواة:</strong> 64 بت، مكتوبة بلغتَي C والتجميع، تعمل على جميع أنوية المعالج، مع ذاكرة محمية وعزل للبرامج.</li><li><strong>الأقراص:</strong> NVMe و SATA وذاكرات USB.</li><li><strong>الأجهزة:</strong> لوحة المفاتيح والفأرة عبر USB، والصوت، وبطاقات الشبكة السلكية.</li><li><strong>الشبكة:</strong> اتصال بالإنترنت مع تشفير الاتصال.</li><li><strong>الواجهة:</strong> سطح مكتب بالعربية والإنجليزية يدعم الكتابة من اليمين إلى اليسار.</li><li><strong>البرامج:</strong> طرفية، ومدير ملفات بتبويبات وبحث عربي ذكي، ومحرر نصوص، وعارض صور، وآلة حاسبة، ومراقب للنظام، وإعدادات، ومتجر برامج، ومتصفح ويب.</li><li><strong>الأمان:</strong> توقيع رقمي لكل نسخة رسمية، وحارس حمزة لفحص ملفات النظام وإصلاحها.</li><li><strong>أدوات:</strong> لقطات الشاشة، وضغط ملفات ZIP وفكّها، ونسخة احتياطية يومية تلقائية.</li></ul>
+<h2>سادسًا: حالة المشروع</h2>
+<p>HamzaOS قابل للتطوير، ولم يكتمل بعد، وأعمل عليه باستمرار. جُرّب على حاسوب حقيقي وفي المحاكي QEMU. من الأعمال القادمة: تعريف الشبكة اللاسلكية (Wi-Fi)، وتحسين الصوت على مزيد من الأجهزة، ودعم صيغ إضافية.</p>
+<p><strong>التحميل:</strong> <a href="https://github.com/HamzaOS-Official/HamzaOS/releases">https://github.com/HamzaOS-Official/HamzaOS/releases</a> <strong>الموقع:</strong> <a href="https://hamzajabbaros.github.io/">https://hamzajabbaros.github.io/</a></p>
+</article>
+<footer>© 2026 حمزه جبار حسين الباجلان (Hamza Jabbar Hussein Al-Bajlan). جميع الحقوق محفوظة.
+· <a href="https://github.com/HamzaOS-Official/HamzaOS">GitHub</a> · <a href="https://www.linkedin.com/in/hamza-al-bajelan-9a95b1447">LinkedIn</a> · <a href="/privacy">سياسة الخصوصية</a></footer>
+</main>
+</body>
+</html>

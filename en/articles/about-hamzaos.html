@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HamzaOS: how it works, how to install it, and what it needs — HamzaOS</title>
+<meta name="description" content="A guide to the HamzaOS operating system: how it works, installing from USB and from the terminal, automatic updates, keyboard shortcuts and specifications.">
+<meta name="author" content="Hamza Jabbar Hussein Al-Bajlan">
+<meta name="keywords" content="HamzaOS, operating system, Arabic operating system, Iraqi operating system, kernel from scratch, osdev, Hamza Jabbar Hussein Al-Bajlan">
+<link rel="canonical" href="https://hamzajabbaros.github.io/en/articles/about-hamzaos">
+<link rel="alternate" hreflang="en" href="https://hamzajabbaros.github.io/en/articles/about-hamzaos">
+<link rel="alternate" hreflang="ar" href="https://hamzajabbaros.github.io/articles/about-hamzaos">
+<link rel="alternate" hreflang="x-default" href="https://hamzajabbaros.github.io/">
+<meta property="og:title" content="HamzaOS: how it works, how to install it, and what it needs — HamzaOS">
+<meta property="og:description" content="A guide to the HamzaOS operating system: how it works, installing from USB and from the terminal, automatic updates, keyboard shortcuts and specifications.">
+<meta property="og:image" content="https://raw.githubusercontent.com/HamzaOS-Official/HamzaOS/main/screenshots/desktop.png">
+<meta property="og:url" content="https://hamzajabbaros.github.io/en/articles/about-hamzaos">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://raw.githubusercontent.com/HamzaOS-Official/HamzaOS/main/profile/HamzaOS-profile-picture.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "HamzaOS: how it works, how to install it, and what it needs", "inLanguage": "en", "datePublished": "2026-12-05", "author": {"@type": "Person", "name": "Hamza Jabbar Hussein Al-Bajlan", "alternateName": "حمزه جبار حسين الباجلان", "nationality": "Iraq", "sameAs": ["https://github.com/HamzaOS-Official", "https://github.com/HamzajabbarOS", "https://www.linkedin.com/in/hamza-al-bajelan-9a95b1447"]}, "url": "https://hamzajabbaros.github.io/en/articles/about-hamzaos", "image": "https://raw.githubusercontent.com/HamzaOS-Official/HamzaOS/main/screenshots/desktop.png", "about": {"@type": "SoftwareApplication", "name": "HamzaOS", "url": "https://hamzajabbaros.github.io/"}}
+</script>
+<style>
+:root{--bg:#0c0b09;--card:#17140f;--fg:#efe8da;--dim:#b3a891;--gold:#e0b44a;--line:#3a3122}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.8}
+main{max-width:880px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:20px}
+nav .brand{font-weight:700;color:var(--gold);text-decoration:none;font-size:1.1rem}
+nav a{color:var(--dim);text-decoration:none}nav a:hover{color:var(--gold)}
+h1{font-size:2.3rem;margin:0;color:var(--gold);letter-spacing:.5px;line-height:1.3}
+h2{font-size:1.35rem;color:var(--gold);margin:2rem 0 .5rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.lead{font-size:1.15rem;margin:.5rem 0 1.5rem}
+.btn{display:inline-block;background:var(--gold);color:#1a1406;font-weight:700;padding:12px 26px;border-radius:10px;text-decoration:none;margin:6px 0 6px 10px}
+.btn.alt{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:1rem 0}
+ul,ol{padding-inline-start:1.3rem}li{margin:.3rem 0}
+code{background:var(--card);padding:2px 6px;border-radius:6px;direction:ltr;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+.card a{font-weight:700}
+footer{margin-top:3rem;color:var(--dim);font-size:.9rem;border-top:1px solid var(--line);padding-top:1rem}
+a{color:var(--gold)}
+table{border-collapse:collapse;width:100%;margin:.8rem 0}th,td{border:1px solid var(--line);padding:6px 10px;text-align:start;vertical-align:top}th{background:var(--card);color:var(--gold)}h3{color:var(--fg);margin:1.4rem 0 .3rem}</style>
+</head>
+<body>
+<main>
+<nav><a class="brand" href="/en/">HamzaOS</a><a href="/en/articles/why-from-scratch">Why from scratch?</a><a href="https://github.com/HamzaOS-Official/HamzaOS/releases/latest">Download</a><a href="https://github.com/HamzaOS-Official/HamzaOS">GitHub</a><a href="/articles/about-hamzaos" hreflang="ar" lang="ar">العربية</a></nav>
+<article>
+<h1>HamzaOS: how it works, how to install it, and what it needs</h1>
+<p><strong>By Hamza Jabbar Hussein Al-Bajlan</strong> · <time datetime="2026-12-05">December 5, 2026</time></p>
+<p>I started working on HamzaOS in 2023, and I am still developing it today. It is a complete operating system with its own kernel written from scratch — not a modified Linux or Windows. This article explains how it works, how to install it step by step, how it updates itself, its keyboard shortcuts, and what a computer needs to run it.</p>
+<h2>1. How the system works</h2>
+<p>When the computer starts, these stages happen:</p>
+<ol><li><strong>Boot:</strong> the computer's UEFI firmware reads the HamzaOS boot loader from the USB stick or the internal disk.</li><li><strong>Kernel load:</strong> the boot loader loads the kernel into memory and hands it the processor.</li><li><strong>Seal check:</strong> the kernel checks the system's digital signature (named HamzaJabbarH101OS) to know whether the copy is official or was changed.</li><li><strong>Hardware start:</strong> the kernel starts all CPU cores, organizes and protects memory, then starts the drivers for disks, USB, keyboard, mouse, network and sound.</li><li><strong>Hamza Guard:</strong> checks the system files, detects any tampering and repairs it.</li><li><strong>Desktop:</strong> the interface appears in Arabic or English, and programs can be opened.</li></ol>
+<p>Every program runs in its own isolated memory. If it crashes, it is stopped on its own, the system keeps running, and a detailed error report is written.</p>
+<h2>2. How to install</h2>
+<h3>Step 1: Prepare a USB stick (on a Windows PC)</h3>
+<ol><li>Download the system file from the releases page on GitHub and unzip it to get a file ending in <code>.img</code>.</li><li>Open <strong>Rufus</strong> and pick a USB stick of 4 GB or more. <strong>Warning:</strong> everything on it will be erased.</li><li>Press <strong>SELECT</strong>, choose the <code>.img</code> file, then <strong>START</strong>, and pick <strong>DD Image</strong> if asked.</li></ol>
+<h3>Step 2: Run from the USB stick</h3>
+<ol><li>Plug the stick into the computer you want to try the system on, and restart it.</li><li>Open the boot menu (usually F9, F12 or Esc depending on the computer) and choose the USB stick in UEFI mode.</li><li>The system now runs from the stick without touching the internal disk. Open the <strong>Terminal</strong> and type <code>uname</code> to see the version.</li></ol>
+<h3>Step 3: Install on the internal disk from the terminal (first time)</h3>
+<p><strong>Important:</strong> installing erases the chosen disk completely, including Windows and all files. Copy your important files first.</p>
+<p>After booting from the USB stick, open the terminal and type these commands in order:</p>
+<div style="overflow-x:auto"><table><thead><tr><th>What you type</th><th>What happens</th></tr></thead><tbody><tr><td><code>install-os</code></td><td>Lists the disks you can install on, numbered 1, 2, ...</td></tr><tr><td><code>install-os 1</code></td><td>Shows disk 1 and what will be erased; nothing changes yet.</td></tr><tr><td><code>install-os 1 ERASE</code></td><td>Starts the install: erases the disk, copies the system and checks its seal. Do not turn the computer off until it finishes.</td></tr></tbody></table></div>
+<p>The word <code>ERASE</code> is required on purpose, so no disk is erased by mistake. There is also an <strong>Install</strong> app on the desktop that does the same with windows.</p>
+<p>When the install finishes, remove the USB stick and restart: HamzaOS boots from the internal disk.</p>
+<h3>Step 4: How the system updates itself</h3>
+<p>When a new release comes out:</p>
+<ol><li>Write the new release to a USB stick with Rufus, as in step 1.</li><li>Plug in the stick while the system is running from the internal disk.</li><li>A <strong>"HamzaOS update"</strong> window shows the version on the stick and the current one. Press <strong>"Update now"</strong>.</li></ol>
+<p>The system checks the new release's seal first and refuses any unsealed copy. Then it reads only the parts that changed, so the update is fast, keeps the user's files, and restarts on its own.</p>
+<p>You can also update from the terminal: <code>update</code> shows what will happen, and <code>update yes</code> does it.</p>
+<h2>3. Keyboard shortcuts</h2>
+<p><strong>Windows key (Win):</strong></p>
+<div style="overflow-x:auto"><table><thead><tr><th>Shortcut</th><th>What it does</th></tr></thead><tbody><tr><td><code>Win</code> alone</td><td>Opens or closes the app menu</td></tr><tr><td><code>Win + E</code></td><td>Opens the file manager</td></tr><tr><td><code>Win + T</code></td><td>Opens the terminal</td></tr><tr><td><code>Win + I</code></td><td>Opens settings</td></tr><tr><td><code>Win + M</code></td><td>Opens the system monitor</td></tr><tr><td><code>Win + L</code></td><td>Locks the screen</td></tr><tr><td><code>Win + D</code></td><td>Shows the desktop by minimizing all windows; press again to bring them back</td></tr><tr><td><code>Win + ←</code></td><td>Snaps the window to the left half of the screen</td></tr><tr><td><code>Win + →</code></td><td>Snaps the window to the right half of the screen</td></tr><tr><td><code>Win + ↑</code></td><td>Maximizes the window</td></tr><tr><td><code>Win + ↓</code></td><td>Restores a maximized window, or minimizes it</td></tr></tbody></table></div>
+<p><strong>General shortcuts:</strong></p>
+<div style="overflow-x:auto"><table><thead><tr><th>Shortcut</th><th>What it does</th></tr></thead><tbody><tr><td><code>Print Screen</code></td><td>Takes a screenshot and saves it in the Pictures folder</td></tr><tr><td><code>Alt + Shift</code></td><td>Switches the typing language between Arabic and English</td></tr><tr><td><code>Ctrl + +</code> and <code>Ctrl + -</code></td><td>Makes text bigger or smaller</td></tr><tr><td><code>Ctrl + 0</code></td><td>Resets the text size</td></tr></tbody></table></div>
+<p><strong>In the file manager:</strong></p>
+<div style="overflow-x:auto"><table><thead><tr><th>Shortcut</th><th>What it does</th></tr></thead><tbody><tr><td><code>Ctrl + T</code></td><td>Opens a new tab</td></tr><tr><td><code>Ctrl + W</code></td><td>Closes the current tab</td></tr><tr><td><code>Tab</code></td><td>Moves to the next tab</td></tr></tbody></table></div>
+<p><strong>In the image viewer:</strong> arrows for previous and next picture, <code>+</code> and <code>-</code> to zoom, <code>F</code> to fit the window, <code>1</code> for real size.</p>
+<p>You can also drag a window to a screen edge to snap it.</p>
+<h2>4. Useful terminal commands</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>help</code></td><td>Lists the commands</td></tr><tr><td><code>uname</code></td><td>Shows the system name and version</td></tr><tr><td><code>verify</code></td><td>Shows the seal state: official, test build, or unofficial</td></tr><tr><td><code>guard scan</code></td><td>Checks system files for tampering</td></tr><tr><td><code>guard repair</code></td><td>Repairs files that were changed</td></tr><tr><td><code>screenshot</code></td><td>Takes a screenshot</td></tr><tr><td><code>zip</code> and <code>unzip</code></td><td>Compress and extract files</td></tr><tr><td><code>backup</code></td><td>Makes a backup of your files now</td></tr><tr><td><code>disks</code></td><td>Lists connected disks</td></tr><tr><td><code>usb</code></td><td>Lists connected USB devices</td></tr></tbody></table></div>
+<h2>5. Specifications</h2>
+<p><strong>What the computer needs:</strong></p>
+<ul><li>A 64-bit x86-64 processor (Intel or AMD).</li><li>UEFI boot.</li><li>Memory: tested with 2 GB of RAM or more.</li><li>A USB stick of 4 GB or more for installing.</li></ul>
+<p><strong>What the system contains:</strong></p>
+<ul><li><strong>Kernel:</strong> 64-bit, written in C and Assembly, running on all CPU cores, with protected memory and isolated programs.</li><li><strong>Storage:</strong> NVMe, SATA and USB sticks.</li><li><strong>Devices:</strong> USB keyboard and mouse, sound, and wired network cards.</li><li><strong>Network:</strong> Internet connection with encrypted connections.</li><li><strong>Interface:</strong> Arabic and English desktop with right-to-left text.</li><li><strong>Programs:</strong> terminal, file manager with tabs and smart Arabic search, text editor, image viewer, calculator, system monitor, settings, app store and web browser.</li><li><strong>Security:</strong> a digital signature on every official release, and Hamza Guard to check and repair system files.</li><li><strong>Tools:</strong> screenshots, ZIP compression and extraction, and an automatic daily backup.</li></ul>
+<h2>6. Project status</h2>
+<p>HamzaOS can be developed further, it is not finished yet, and I keep working on it. It has been tested on a real computer and in the QEMU emulator. Coming next: the Wi-Fi driver, better sound support on more machines, and more file formats.</p>
+<p><strong>Download:</strong> <a href="https://github.com/HamzaOS-Official/HamzaOS/releases">https://github.com/HamzaOS-Official/HamzaOS/releases</a> <strong>Website:</strong> <a href="https://hamzajabbaros.github.io/">https://hamzajabbaros.github.io/</a></p>
+</article>
+<footer>© 2026 Hamza Jabbar Hussein Al-Bajlan (حمزه جبار حسين الباجلان). All rights reserved.
+· <a href="https://github.com/HamzaOS-Official/HamzaOS">GitHub</a> · <a href="https://www.linkedin.com/in/hamza-al-bajelan-9a95b1447">LinkedIn</a></footer>
+</main>
+</body>
+</html>
